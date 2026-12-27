@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 (2026-12-27)
+
+- The settings every front end shares have names of their own: `[tabs]`,
+  `counts` and `[keys]`, which were `[web.tabs]`, `[web] counts` and
+  `[web.keys]`. The old names still work; setting both is an error. If
+  you share a config between machines, update them all first, since older
+  versions refuse a section they don't know.
+- `orgwarrior.frontend`, `orgwarrior.keymap` and `orgwarrior.themes`: the
+  tabs, saved tabs, keys and themes that were part of orgwarrior-web, for
+  any front end to use.
+
 ## 0.5.2 (2026-10-28)
 
 - `calendar()` in the Python API gives each diary sexp's stamp the sexp

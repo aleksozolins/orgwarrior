@@ -88,6 +88,11 @@ class Config:
     colors: dict[str, str] = field(  # role or TODO keyword -> SGR parameters
         default_factory=lambda: {k: sgr(v) for k, v in DEFAULT_COLORS.items()})
     views: dict[str, str] = field(default_factory=dict)  # name -> agenda command key
+    # The front ends' settings: their names here, what's in them in frontend.py
+    # (None: unset), so a mistake there never stops the command line.
+    tabs: dict | None = None  # [tabs]: label -> query
+    counts: list | None = None  # the tabs that show how many tasks they list
+    keys: dict | None = None  # [keys]: a preset, and action -> keys
     web: dict = field(default_factory=dict)  # [web], as is: orgwarrior-web reads it
     add_file: str | None = None  # None: org-default-notes-file
     add_heading: str | None = None  # None: top level, at the end of the file
@@ -109,7 +114,7 @@ def config_path() -> Path:
 
 def _check(path, key, value, kind):
     if not isinstance(value, kind):
-        name = {str: "a string", bool: "true or false", dict: "a table"}[kind]
+        name = {str: "a string", bool: "true or false", dict: "a table", list: "a list"}[kind]
         raise ConfigError(f"{path}: {key} must be {name}")
     return value
 
@@ -148,8 +153,10 @@ def load(path: Path | None = None) -> Config:
                     raise ConfigError(
                         f"{path}: [colors] {name} = {spec!r} isn't a color. Use \"none\", #rrggbb, on-#rrggbb, "
                         f"or words from {', '.join(_SGR)}") from None
-        elif key == "web":
-            config.web = _check(path, key, value, dict)
+        elif key in ("tabs", "keys", "web"):
+            setattr(config, key, _check(path, key, value, dict))
+        elif key == "counts":
+            config.counts = _check(path, key, value, list)
         elif key == "views":
             if not isinstance(value, dict) or not all(
                 isinstance(v, str) for v in value.values()

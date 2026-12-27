@@ -6,6 +6,7 @@
 # tags = "inline"                 # or "right" to right-align them, like Emacs
 # time_grid = false               # true shows org's time grid
 # color = "auto"                  # or "always", "never"
+# counts = ["inbox"]              # tabs (below) that show how many tasks they list
 
 [views]                           # name = an org-agenda-custom-commands key
 # dash = "d"
@@ -33,17 +34,17 @@
 # todo = "bold #ff8f88"
 # habit-ready = "on-green"        # a habit's days (default: as Emacs draws them)
 
-[web]                             # settings for orgwarrior-web
-# name = "Sam"                    # whose list: shown in the page's title and the installed app's name
-
-[web.tabs]                        # orgwarrior-web's tabs, in order: label = query
+[tabs]                            # a front end's tabs (orgwarrior-web's), in order: label = query
 # today = "today"                 # default: today, week, all, then your [views]
 # next = "next"                   # anything the search box takes: a view, keywords,
 # home = "+@home"                 # a tag search, a date, or words
 
-[web.keys]                        # orgwarrior-web's keys (see its docs/keys.md)
+[keys]                            # a front end's keys (see orgwarrior-web's docs/keys.md)
 # preset = "evil"                 # evil-collection's agenda keys
 # kill = "C-d"                    # keys of your own, as Emacs writes them
+
+[web]                             # settings for orgwarrior-web only
+# name = "Sam"                    # whose list: shown in the page's title and the installed app's name
 
 [web.calendar]                    # orgwarrior-web's calendar feed
 # keywords = true                 # put the keyword in titles: "NEXT Call dentist"

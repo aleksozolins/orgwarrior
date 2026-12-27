@@ -33,8 +33,18 @@ def test_full_config(tmp_path):
     assert list(c.web["tabs"].items()) == [("next", "next"), ("home", "+@home")]  # in order
 
 
+def test_front_ends_settings(tmp_path):
+    p = tmp_path / "config.toml"
+    p.write_text('counts = ["next"]\n[tabs]\nnext = "next"\nhome = "+@home"\n[keys]\nkil = "x"\n')
+    c = config.load(p)  # what's in them is a front end's to check
+    assert list(c.tabs) == ["next", "home"] and c.counts == ["next"] and c.keys == {"kil": "x"} and c.web == {}
+
+
 @pytest.mark.parametrize("text, message", [
     ('bogus = 1', "no key"),
+    ('tabs = "today"', "tabs must be a table"),
+    ('keys = ["evil"]', "keys must be a table"),
+    ('counts = "inbox"', "counts must be a list"),
     ('default_view = 3', "must be a string"),
     ('inbox = "~/org/inbox.org"', "no key 'inbox'"),
     ('time_grid = "yes"', "true or false"),

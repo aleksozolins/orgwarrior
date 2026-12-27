@@ -442,6 +442,7 @@ wherever ORGWARRIOR_CONFIG points).  Everything is optional:
   tags = "inline"          or "right", as in Emacs
   time_grid = false        show org's agenda time grid
   color = "auto"           or "always", "never"
+  counts = ["inbox"]       tabs that show how many tasks they list
 
   [views]                  name = "agenda key"
   dash = "d"
@@ -462,10 +463,20 @@ wherever ORGWARRIOR_CONFIG points).  Everything is optional:
 
   [colors]                 see orgwarrior help colors
 
-  [web]                    for orgwarrior-web (orgwarrior ignores it)
-  name = "Sam"             whose list it is; [web.tabs] sets the tabs
-                           (label = query), [web.calendar] the calendar
-                           feed""",
+  [tabs]                   a front end's tabs, in order: label = "query"
+  home = "+@home"          (default: today, week, all, then your [views])
+
+  [keys]                   a front end's keys, as Emacs writes them
+  preset = "evil"          evil-collection's agenda keys
+  kill = "C-d"             a key of your own for an action
+
+  [web]                    for orgwarrior-web only
+  name = "Sam"             whose list it is; [web.calendar] sets up the
+                           calendar feed
+
+counts, [tabs] and [keys] are for the front ends, like orgwarrior-web; the
+command line ignores them.  They used to be [web] counts, [web.tabs] and
+[web.keys], which still work.""",
 
     "colors": """\
 [colors] in the config maps a role or a TODO keyword to any of: bold, dim,

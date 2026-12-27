@@ -204,7 +204,14 @@ lists every key with comments.
 | `[add.event]` | the same, for `add event` |
 | `[refile]` | `new_in` and `new_suffix` for `refile --new`; `usual`, the target a front end offers first |
 | `[colors]` | colors for a role or TODO keyword: `bold cyan`, `#ff8f88`, `on-green`… (see `orgwarrior help colors`) |
-| `[web]` | settings for orgwarrior-web; orgwarrior ignores them |
+| `[tabs]` | a front end's tabs, in order: `label = "query"` |
+| `counts` | the tabs that show how many tasks they list: `counts = ["inbox"]` |
+| `[keys]` | a front end's keys: a `preset` (`"evil"`) and keys of your own |
+| `[web]` | settings for orgwarrior-web only |
+
+`[tabs]`, `counts` and `[keys]` are for the front ends, like
+orgwarrior-web; the command line ignores them. Before 0.6.0 they were
+`[web.tabs]`, `[web] counts` and `[web.keys]`, and those still work.
 
 ## Troubleshooting
 

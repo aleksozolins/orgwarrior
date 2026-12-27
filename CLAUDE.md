@@ -78,6 +78,13 @@ would drift from org's real agenda logic).
   `ORGWARRIOR_CONFIG`, all optional (`config.toml.example`; `help
   config`). `[web]` is orgwarrior-web's: kept as is, only checked to be a
   table.
+- **What the front ends share** (`frontend.py`): the agenda's prefix
+  format, `[tabs]` and `counts`, saved tabs, `[keys]` (`keymap.py`'s table
+  of actions, in Emacs's `kbd` notation), and `themes.py`'s colors. The
+  settings' contents are checked when a front end starts, never by the
+  CLI. Each may also be under `[web]`, where it was before 0.6.0 (both is
+  an error). Older versions refuse a section they don't know, so a config
+  shared between machines moves to `[tabs]` once they all have 0.6.0.
 
 ## IDs
 - Hash of the file (relative to `org-directory`) and the heading's

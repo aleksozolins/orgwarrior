@@ -1,6 +1,6 @@
 .nr HY 0
 .ds AD l
-.TH ORGWARRIOR 1 "" "orgwarrior 0.5.2" "User Commands"
+.TH ORGWARRIOR 1 "" "orgwarrior 0.6.0" "User Commands"
 .SH NAME
 orgwarrior \- your Org agenda from the command line, run by your Emacs daemon
 .SH SYNOPSIS
@@ -495,6 +495,7 @@ prefix_format = "..."    an org\-agenda\-prefix\-format just for orgwarrior
 tags = "inline"          or "right", as in Emacs
 time_grid = false        show org's agenda time grid
 color = "auto"           or "always", "never"
+counts = ["inbox"]       tabs that show how many tasks they list
 .fi
 .RE
 .RS 2
@@ -533,12 +534,26 @@ usual = "tasks"          the target offered first
 .RE
 .RS 2
 .nf
-[web]                    for orgwarrior\-web (orgwarrior ignores it)
-name = "Sam"             whose list it is; [web.tabs] sets the tabs
-                         (label = query), [web.calendar] the calendar
-                         feed
+[tabs]                   a front end's tabs, in order: label = "query"
+home = "+@home"          (default: today, week, all, then your [views])
 .fi
 .RE
+.RS 2
+.nf
+[keys]                   a front end's keys, as Emacs writes them
+preset = "evil"          evil\-collection's agenda keys
+kill = "C\-d"             a key of your own for an action
+.fi
+.RE
+.RS 2
+.nf
+[web]                    for orgwarrior\-web only
+name = "Sam"             whose list it is; [web.calendar] sets up the
+                         calendar feed
+.fi
+.RE
+.PP
+counts, [tabs] and [keys] are for the front ends, like orgwarrior\-web; the command line ignores them.  They used to be [web] counts, [web.tabs] and [web.keys], which still work.
 .SS colors
 .nf
 .B [colors] in the config maps a role or a TODO keyword to any of: bold, dim,
