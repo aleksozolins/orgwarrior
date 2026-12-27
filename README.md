@@ -35,14 +35,17 @@ Emacs.
 - **For scripts and Claude** too: a Python API (`orgwarrior.api`) and a
   skill for Claude Code (`orgwarrior help --skill`).
 
-[orgwarrior-web](https://github.com/aleksozolins/orgwarrior-web) puts the
-same agenda on a web page for your phone.
+[orgwarrior-tui](https://github.com/aleksozolins/orgwarrior-tui) shows
+the same agenda full screen in a terminal.
+[orgwarrior-web](https://github.com/aleksozolins/orgwarrior-web) puts it
+on a web page for your phone.
 [orgwarrior-mcp](https://github.com/aleksozolins/orgwarrior-mcp) gives it
 to Claude.
 
 ## Quick start
 
-Want the web page or Claude too? Install
+Want the full-screen app, the web page or Claude too? Install
+[orgwarrior-tui](https://github.com/aleksozolins/orgwarrior-tui),
 [orgwarrior-web](https://github.com/aleksozolins/orgwarrior-web) or
 [orgwarrior-mcp](https://github.com/aleksozolins/orgwarrior-mcp) instead of
 this. Each one brings the `orgwarrior` command along, and installing more
@@ -77,7 +80,7 @@ yay -S orgwarrior                          # Arch, with any AUR helper
 pipx install orgwarrior                    # Python 3.11+, or: uv tool install orgwarrior
 ```
 
-Installing orgwarrior-web or orgwarrior-mcp also installs this command, so
+Installing orgwarrior-tui, orgwarrior-web or orgwarrior-mcp also installs this command, so
 you only need one of them.
 
 ```sh
@@ -148,12 +151,12 @@ Org is the task manager. orgwarrior is a friendlier set of commands on
 top of it, the way Git's everyday commands sit on top of its internals.
 
 ```
-  orgwarrior          orgwarrior-web         orgwarrior-mcp
-  (a terminal)        (a browser)            (Claude, any MCP client)
-          \                 |                 /
-       orgwarrior.el, loaded into your running Emacs
-                            |
-             Org mode  ──▶  your .org files
+  orgwarrior      orgwarrior-tui      orgwarrior-web      orgwarrior-mcp
+  (commands)      (full screen)       (a browser)         (Claude, any MCP client)
+          \              |                  |                /
+           orgwarrior.el, loaded into your running Emacs
+                              |
+               Org mode  ──▶  your .org files
 ```
 
 Each command goes to your Emacs daemon through `emacsclient`.
